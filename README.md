@@ -1,2 +1,7 @@
 # about-me
-work in progress personal website
+Work-in-progress personal website, styled after a fantasy RPG pause menu.
+
+- `index.html` – page structure and section content (in the `<template>` blocks)
+- `style.css` – layout, paint effects and animations
+- `script.js` – menu selection, slide-in panel, keyboard controls (arrows / Enter / Esc)
+- `fonts/` – self-hosted Playfair Display (SIL Open Font License)

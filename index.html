@@ -1,92 +1,140 @@
 <!DOCTYPE html>
-<meta charset="UTF-8">
-<link rel="stylesheet" href="style.css">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Digital Profile</title>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nero Tech — Digital Profile</title>
+    <link rel="preload" href="fonts/playfair-display-sc-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <!-- SVG filters: painted background texture + rough paint edges -->
+    <svg class="defs" aria-hidden="true">
+        <filter id="paint-bg" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.018" numOctaves="5" seed="7" result="noise"/>
+            <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+            <feComponentTransfer in="gray">
+                <feFuncR type="table" tableValues="0.04 0.10 0.30 0.62 0.86"/>
+                <feFuncG type="table" tableValues="0.12 0.30 0.56 0.80 0.92"/>
+                <feFuncB type="table" tableValues="0.14 0.32 0.55 0.78 0.90"/>
+            </feComponentTransfer>
+        </filter>
+        <filter id="paint-smear" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="4" seed="21" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="rough" x="-15%" y="-25%" width="130%" height="150%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="3" seed="4" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
 
-<html>
-    <body>
+    <!-- Background layers -->
+    <div class="bg" aria-hidden="true">
+        <svg class="bg-paint" preserveAspectRatio="none">
+            <g transform="rotate(-18 50 50)">
+                <rect x="-50%" y="-50%" width="200%" height="200%" filter="url(#paint-bg)"/>
+            </g>
+        </svg>
+        <svg class="bg-smear" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <g filter="url(#paint-smear)">
+                <path d="M640 -40 L1060 -40 L1060 1040 L780 1040 Q700 700 720 420 Q730 160 640 -40 Z" fill="#4a1f2b"/>
+                <path d="M760 -40 L1060 -40 L1060 520 Q900 380 860 180 Q840 60 760 -40 Z" fill="#8a3a4a" opacity=".7"/>
+            </g>
+        </svg>
+    </div>
 
-        <div class="container">
-            <!-- Profile Header -->
-            <img src="citlali.jpg" alt="My Profile Picture" class="profile-pic">
-            <h1><span class="reverse">N</span>e<span class="reverse">r</span>o Tech</h1>
-            <p>Tech Enthusiast</p>
-    
-            <div class="nav-links">
-                
-                <!-- BUTTON 1: ABOUT ME -->
-                <div class="dropdown-item">
-                    <button class="btn">About Me</button>
-                    <div class="dropdown-content">
-                        <p class="card-text">
-                            Hi, I'm <strong class="highlight">Nero</strong>! I am an aspiring developer with a deep curiosity for building clean, functional, and secure digital experiences.
-                        </p>
-                        <p class="card-text">
-                            Right now, I am actively leveling up my skills by diving into <span class="badge">JavaScript, HTML and CSS</span>, building responsive web apps, and exploring <span class="badge">Game development</span>.
-                        </p>
-                    </div>
-                </div>
-    
-                <!-- BUTTON 2: SOCIALS -->
-                <div class="dropdown-item">
-                    <button class="btn">Socials</button>
-                    <div class="dropdown-content">
-                        <div class="social-links">
-                            <a href="https://github.com/Nerochizuu" target="_blank" class="social-btn">GitHub</a>
-                            <a href="https://x.com/024nerochii" target="_blank" class="social-btn">Twitter</a>
-                        </div>
-                    </div>
-                </div>
-    
-                <!-- BUTTON 3: GOALS -->
-                <div class="dropdown-item">
-                    <button class="btn">Goals</button>
-                    <div class="dropdown-content">
-                        <ul class="goal-list">
-                            <li>Develop a game</li>
-                            <li>Learn more programming languages</li>
-                            <li>Code without AI help</li>
-                            <li>Study the basics and fundamentals of AI</li>
-                            <li>Create an AI similar to Fairy in Zenless Zone Zero</li>
-                        </ul>
-                    </div>
-                </div>
-    
-                <!-- BUTTON 4: PROJECTS -->
-                <div class="dropdown-item">
-                    <button class="btn">Projects</button>
-                    <div class="dropdown-content">
-                        <p class="card-text">Portfolio coming soon. Stay tuned for some awesome interactive apps!</p>
-                    </div>
-                </div>
-    
-                <!-- BUTTON 5: QUOTES -->
-                <div class="dropdown-item">
-                    <button class="btn">Quotes</button>
-                    <div class="dropdown-content">
-                        <p class="card-text"><em>"Be like the bee who visits different flowers and taste the sweetness of each."</em></p>
-                    </div>
-                </div>
-    
-            </div>
+    <!-- Portrait: add an image here later, e.g.
+    <div class="portrait" aria-hidden="true">
+        <img src="your-image.jpg" alt="">
+    </div>
+    -->
+
+    <!-- Decorative rings -->
+    <svg class="rings" viewBox="0 0 1000 1000" aria-hidden="true">
+        <circle cx="640" cy="430" r="330"/>
+        <circle cx="640" cy="430" r="470"/>
+        <line x1="170" y1="980" x2="1000" y2="60"/>
+    </svg>
+
+    <!-- Name plate -->
+    <header class="nameplate">
+        <h1><span class="np-big">N</span>ero <span class="np-big">T</span>ech</h1>
+        <p>Tech Enthusiast</p>
+    </header>
+
+    <!-- Main menu -->
+    <nav class="menu" aria-label="Profile sections">
+        <ul>
+            <li><button class="cmd" data-panel="about"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">About</span><span class="cmd-sub">Who I am and what I'm learning</span></button></li>
+            <li><button class="cmd" data-panel="socials"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Socials</span><span class="cmd-sub">Where to find me</span></button></li>
+            <li><button class="cmd" data-panel="goals"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Goals</span><span class="cmd-sub">Quests in progress</span></button></li>
+            <li><button class="cmd" data-panel="projects"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Projects</span><span class="cmd-sub">Things I've built</span></button></li>
+            <li><button class="cmd" data-panel="quotes"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Quotes</span><span class="cmd-sub">Words I live by</span></button></li>
+        </ul>
+    </nav>
+
+    <!-- Stats box -->
+    <aside class="stats" aria-label="Stats">
+        <div class="stat"><span class="stat-label">Quests</span><span class="stat-value">5</span></div>
+        <div class="stat"><span class="stat-label">Class</span><span class="stat-value">Developer</span></div>
+    </aside>
+
+    <!-- Control hints -->
+    <div class="hints" aria-hidden="true">
+        <span><kbd>Enter</kbd> Select</span>
+        <span><kbd>Esc</kbd> Back</span>
+    </div>
+
+    <!-- Slide-in panel -->
+    <div class="panel-shade" hidden></div>
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+        <div class="panel-inner">
+            <button class="panel-close" aria-label="Close panel"><kbd>Esc</kbd> Back</button>
+            <h2 id="panel-title" class="panel-title"></h2>
+            <div class="panel-body"></div>
         </div>
-    
-        <!-- This handles the open/close logic -->
-        <script>
-            const buttons = document.querySelectorAll('.btn');
-    
-            buttons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const content = this.nextElementSibling;
-                    const parent = this.parentElement;
-    
-                    parent.classList.toggle('active');
-                    content.classList.toggle('active');
-                });
-            });
-        </script>
-    
-    </body>
+    </section>
+
+    <!-- Panel contents -->
+    <template id="tpl-about">
+        <p>Hi, I'm <strong class="hl">Nero</strong>! I am an aspiring developer with a deep curiosity for building clean, functional, and secure digital experiences.</p>
+        <p>Right now, I am actively leveling up my skills by diving into</p>
+        <ul class="tags">
+            <li>JavaScript</li><li>HTML</li><li>CSS</li><li>Game development</li>
+        </ul>
+        <p>building responsive web apps along the way.</p>
+    </template>
+
+    <template id="tpl-socials">
+        <ul class="links">
+            <li><a href="https://github.com/Nerochizuu" target="_blank" rel="noopener"><span>GitHub</span><small>@Nerochizuu</small></a></li>
+            <li><a href="https://x.com/024nerochii" target="_blank" rel="noopener"><span>Twitter</span><small>@024nerochii</small></a></li>
+        </ul>
+    </template>
+
+    <template id="tpl-goals">
+        <ol class="quests">
+            <li>Develop a game</li>
+            <li>Learn more programming languages</li>
+            <li>Code without AI help</li>
+            <li>Study the basics and fundamentals of AI</li>
+            <li>Create an AI similar to Fairy in Zenless Zone Zero</li>
+        </ol>
+    </template>
+
+    <template id="tpl-projects">
+        <p class="soon">Portfolio coming soon.</p>
+        <p>Stay tuned for some awesome interactive apps!</p>
+    </template>
+
+    <template id="tpl-quotes">
+        <blockquote>
+            <p>Be like the bee who visits different flowers and taste the sweetness of each.</p>
+        </blockquote>
+    </template>
+
+    <script src="script.js"></script>
+</body>
 </html>
