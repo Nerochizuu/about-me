@@ -210,6 +210,7 @@ body {
     font: 700 clamp(11px, .95vw, 15px)/1 var(--display);
     letter-spacing: .12em;
     white-space: nowrap;
+    pointer-events: none;
     opacity: 0;
     transform: translateY(-6px);
     transition: opacity .15s, transform .2s;
@@ -467,7 +468,11 @@ blockquote p { font: italic clamp(24px, 2.2vw, 34px)/1.4 var(--body); }
     .menu li:nth-child(3) { --size: 14vw; --shift: 10vw; }
     .menu li:nth-child(4) { --size: 13vw; --shift: 15vw; }
     .menu li:nth-child(5) { --size: 12vw; --shift: 20vw; }
-    .cmd-sub { font-size: 11px; }
+    .menu li { margin-bottom: 14px; }
+    .menu { top: max(22vh, 150px); }
+    .cmd-sub { font-size: 11px; bottom: -1.25em; right: auto; left: .4em; }
+    .panel { overflow-x: hidden; }
+    .panel-title { font-size: clamp(38px, 13vw, 64px); }
     .nameplate { top: 4vh; left: 5vw; right: auto; writing-mode: horizontal-tb; text-align: left; }
     .nameplate h1 { font-size: 34px; }
     .nameplate p { display: inline-block; margin: 8px 0 0; padding: .45em .7em; }
@@ -475,6 +480,19 @@ blockquote p { font: italic clamp(24px, 2.2vw, 34px)/1.4 var(--body); }
     .stat { min-height: 46px; }
     .hints { display: none; }
     .panel { padding: 6vh 7vw 6vh 11vw; }
+}
+
+/* ---------- Phones in landscape ---------- */
+@media (max-height: 500px) and (min-width: 761px) {
+    .menu { top: 18vh; }
+    .menu li { margin-bottom: 10px; }
+    .cmd-sub { bottom: -1.3em; }
+    .stats { width: min(300px, 34vw); bottom: 12vh; }
+    .stat { min-height: 44px; }
+    .stat-value { font-size: 22px; }
+    .hints { display: none; }
+    .panel { padding-top: 5vh; }
+    .panel-close { margin-bottom: 2vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
