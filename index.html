@@ -68,9 +68,11 @@
     <nav class="menu" aria-label="Profile sections">
         <ul>
             <li><button class="cmd" data-panel="about"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">About</span><span class="cmd-sub">Who I am and what I'm learning</span></button></li>
-            <li><button class="cmd" data-panel="socials"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Socials</span><span class="cmd-sub">Where to find me</span></button></li>
+            <li><button class="cmd" data-panel="projects"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Projects</span><span class="cmd-sub">Quest log</span></button></li>
+            <li><button class="cmd" data-panel="journey"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Journey</span><span class="cmd-sub">Where I've been so far</span></button></li>
+            <li><button class="cmd" data-panel="adventures"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Adventures</span><span class="cmd-sub">Achievements in and out of code</span></button></li>
             <li><button class="cmd" data-panel="goals"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Goals</span><span class="cmd-sub">Quests in progress</span></button></li>
-            <li><button class="cmd" data-panel="projects"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Projects</span><span class="cmd-sub">Things I've built</span></button></li>
+            <li><button class="cmd" data-panel="socials"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Socials</span><span class="cmd-sub">Where to find me</span></button></li>
             <li><button class="cmd" data-panel="quotes"><span class="splash" aria-hidden="true"><span></span></span><span class="cmd-word">Quotes</span><span class="cmd-sub">Words I live by</span></button></li>
         </ul>
     </nav>
@@ -86,6 +88,9 @@
         <span><kbd>Enter</kbd> Select</span>
         <span><kbd>Esc</kbd> Back</span>
     </div>
+
+    <!-- Paint swipe transition -->
+    <div class="swipe" aria-hidden="true"><span class="swipe-ink"></span><span class="swipe-red"></span></div>
 
     <!-- Slide-in panel -->
     <div class="panel-shade" hidden></div>
@@ -125,8 +130,47 @@
     </template>
 
     <template id="tpl-projects">
-        <p class="soon">Portfolio coming soon.</p>
-        <p>Stay tuned for some awesome interactive apps!</p>
+        <div class="quest">
+            <div class="quest-head"><span class="quest-status">In progress</span><span class="quest-no">Quest 01</span></div>
+            <h3>This Website</h3>
+            <p>My personal profile, redesigned as a fantasy RPG-style pause menu.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="quest-link" href="https://github.com/Nerochizuu/about-me" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+        <div class="quest locked">
+            <div class="quest-head"><span class="quest-status">Locked</span><span class="quest-no">Quest 02</span></div>
+            <h3>Coming Soon...</h3>
+            <p>Stay tuned for some awesome interactive apps!</p>
+        </div>
+    </template>
+
+    <template id="tpl-journey">
+        <ol class="timeline">
+            <li><span class="tl-year">2023</span><p>Started learning Python, Ren'Py and Pygame</p></li>
+            <li><span class="tl-year">2024</span><p>Started learning HTML/CSS</p></li>
+            <li><span class="tl-year">2025</span><p>Started learning more game development</p></li>
+            <li class="now"><span class="tl-year">2026</span><p>Started dabbling in and learning UI development</p></li>
+        </ol>
+    </template>
+
+    <template id="tpl-adventures">
+        <div class="filters" role="group" aria-label="Filter adventures">
+            <button class="filter is-on" data-filter="all">All</button>
+            <button class="filter" data-filter="programming">Programming</button>
+            <button class="filter" data-filter="hobbies">Hobbies</button>
+        </div>
+        <ul class="entries">
+            <li data-cat="programming">
+                <div class="entry-meta"><span class="entry-cat">Programming</span><time>Dec 2026</time></div>
+                <h3>Redesigned my website</h3>
+                <p>Turned my profile page into an RPG-style menu.</p>
+            </li>
+            <li data-cat="hobbies" class="locked">
+                <div class="entry-meta"><span class="entry-cat">Hobbies</span><time>???</time></div>
+                <h3>Coming Soon...</h3>
+                <p>Adventures outside of code will be logged here.</p>
+            </li>
+        </ul>
     </template>
 
     <template id="tpl-quotes">
